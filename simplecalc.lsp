@@ -1,3 +1,7 @@
+(defun sqr (x)
+  (* x x))
+(let ((sqr "*2")))
+
 (defun split-by-space (str)
   (loop for start = 0 then (1+ end)
         for end = (position #\Space str :start start)
