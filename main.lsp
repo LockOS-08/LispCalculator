@@ -1,0 +1,27 @@
+(defun split-by-space (str)
+  (loop for start = 0 then (1+ end)
+        for end = (position #\Space str :start start)
+        collect (subseq str start (or end (length str)))
+        while end))
+
+(defun build-expr (tokens)
+  (list (intern (second tokens))
+        (parse-integer (first tokens))
+        (parse-integer (third tokens))))
+
+(defun build-expr (tokens)
+  (when (< (length tokens) 3)
+    (error "Invalid inp"))
+  (list (intern (second tokens))
+        (parse-integer (first tokens))
+        (parse-integer (third tokens))))
+
+(loop
+  (format t "is the answer")
+  (finish-output)
+  (let* ((input (read-line))
+         (tokens (split-by-space input)))
+    (when (string= input "quit")
+      (return))
+    (let ((expr (build-expr tokens)))
+      (print (eval expr)))))
